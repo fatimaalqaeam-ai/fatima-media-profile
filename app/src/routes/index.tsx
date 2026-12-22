@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowDownLeft, ArrowUpLeft, Aperture, Clapperboard, Compass, Fingerprint, Layers3, ShieldCheck, Menu, X, ChevronDown, ZoomIn } from "lucide-react";
-import { ScrollScrub } from "@/components/scroll-scrub/scroll-scrub";
-import { scrollScrubConnectors, scrollScrubScenes, scrollScrubTheme } from "@/scroll-scrub-scenes";
 import { SiteMenu } from "@/components/site/site-menu";
+import { SocialIconRow } from "@/components/site/social-icons";
 
 export const Route = createFileRoute("/")({ component: Index });
 
@@ -136,10 +135,22 @@ function Index() {
         <button className="menu-toggle" type="button" aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={21}/> : <Menu size={21}/>}</button>
       </header>
 
-      <div id="top" className="hero-film">
-        <ScrollScrub scenes={scrollScrubScenes} connectors={scrollScrubConnectors} theme={scrollScrubTheme} />
-        <div className="hero-signature" aria-hidden="true"><span>FR</span><i>EXECUTIVE MEDIA DOSSIER</i></div>
-      </div>
+      <section id="top" className="lux-hero" aria-labelledby="lux-title">
+        <div className="lux-media">
+          <img src="/assets/people/fatima-hero.png" alt="فاطمة رياض بجاكيت أسود تنظر إلى الأعلى في مكتب أحمر داكن" />
+          <div className="lux-shade" aria-hidden="true" />
+        </div>
+        <div className="lux-copy">
+          <p className="lux-script" aria-hidden="true">Fatima Riyad</p>
+          <h1 id="lux-title">فاطمـة رياض</h1>
+          <p className="lux-tags">إعلامية | مديرة إعلام | منتجة محتوى</p>
+          <p className="lux-lead">قيادة إعلامية، واستراتيجية محتوى، واتصال مؤسسي يصنع حضوراً واضحاً ومسؤولاً.</p>
+          <div className="lux-actions">
+            <a className="fr-btn-solid" href="#profile">استعرض الملف <ArrowUpLeft size={16} aria-hidden="true" /></a>
+            <a className="fr-btn-line" href="/contact">تواصل معي</a>
+          </div>
+        </div>
+      </section>
 
       <section className="intro section-pad" id="profile">
         <div className="section-index"><span>01 / PROFILE</span><span className="index-line" /></div>
@@ -193,7 +204,8 @@ function Index() {
         <div className="craft-grid"><div><p className="eyebrow">التخصصات والمهارات</p><h2>رؤية تحريرية،<br/><em>وأدوات تنفيذ.</em></h2><p className="craft-lead">من صياغة الفكرة إلى تسليم المادة، أفهم مراحل الإنتاج وأربطها بالهدف الاتصالي.</p></div><div className="craft-list"><div><Aperture/><span>التصوير الفوتوغرافي والمرئي</span><small>01</small></div><div><Clapperboard/><span>الإخراج والمونتاج</span><small>02</small></div><div><Layers3/><span>التصميم والهوية البصرية</span><small>03</small></div><div><Compass/><span>إدارة المنصات والمحتوى</span><small>04</small></div><div><Fingerprint/><span>التحقيق الرقمي وأمن المعلومات</span><small>05</small></div></div></div>
       </section>
 
-      <footer className="contact section-pad" id="contact"><div className="section-index light"><span>06 / CONTACT</span><span className="index-line" /></div><p className="eyebrow">للتواصل المهني</p><h2>لنصنع رسالة<br/><em>تستحق أن تُسمع.</em></h2><div className="contact-bottom"><p>هذا الملف موجّه للتعريف بالخبرة والرؤية المهنية في إدارة المكاتب الإعلامية والاتصال المؤسسي.</p><a className="contact-link" href="#top" aria-label="العودة إلى بداية الملف">العودة إلى بداية الملف <ArrowUpLeft size={18}/></a><a className="contact-link" href="/contact">صفحة التواصل والأعمال <ArrowUpLeft size={18}/></a></div><div className="footer-rule"><span>فاطمة رياض</span><span>EXECUTIVE MEDIA DOSSIER</span><span>العراق</span></div></footer>
+      <footer className="contact section-pad" id="contact"><div className="section-index light"><span>06 / CONTACT</span><span className="index-line" /></div><p className="eyebrow">للتواصل المهني</p><h2>لنصنع رسالة<br/><em>تستحق أن تُسمع.</em></h2><div className="home-contact"><div className="home-contact-details"><a href="tel:+9647725247802" dir="ltr">+964 772 524 7802</a><a href="mailto:Fatemariyd98@gmail.com" dir="ltr">Fatemariyd98@gmail.com</a><SocialIconRow /></div></div>
+        <div className="contact-bottom"><p>هذا الملف موجّه للتعريف بالخبرة والرؤية المهنية في إدارة المكاتب الإعلامية والاتصال المؤسسي.</p><a className="contact-link" href="#top" aria-label="العودة إلى بداية الملف">العودة إلى بداية الملف <ArrowUpLeft size={18}/></a><a className="contact-link" href="/contact">صفحة التواصل والأعمال <ArrowUpLeft size={18}/></a></div><div className="footer-rule"><span>فاطمة رياض</span><span>EXECUTIVE MEDIA DOSSIER</span><span>العراق</span></div></footer>
 
       {selectedPhoto !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="معرض الصور" onClick={() => setSelectedPhoto(null)}><button type="button" className="lightbox-close" aria-label="إغلاق الصورة" onClick={() => setSelectedPhoto(null)}><X size={24}/></button><button type="button" className="lightbox-step lightbox-prev" aria-label="الصورة السابقة" onClick={(event) => { event.stopPropagation(); setSelectedPhoto((selectedPhoto + gallery.length - 1) % gallery.length); }}><ArrowUpLeft size={22}/></button><figure onClick={(event) => event.stopPropagation()}><img src={gallery[selectedPhoto].src} alt={gallery[selectedPhoto].alt}/><figcaption><span>{gallery[selectedPhoto].type}</span>{gallery[selectedPhoto].label}</figcaption></figure><button type="button" className="lightbox-step lightbox-next" aria-label="الصورة التالية" onClick={(event) => { event.stopPropagation(); setSelectedPhoto((selectedPhoto + 1) % gallery.length); }}><ArrowDownLeft size={22}/></button></div>}
     </main>

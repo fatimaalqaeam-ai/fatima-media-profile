@@ -62,7 +62,7 @@ function ContactPage() {
             <small>ملف تنفيذي إعلامي</small>
           </span>
         </a>
-        <SiteMenu current="contact" />
+        <SiteMenu current="contact" tone="light" />
       </header>
 
       <section className="contact-hero section-pad" aria-labelledby="contact-title">
