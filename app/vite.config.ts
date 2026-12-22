@@ -6,6 +6,7 @@ import {
   higgsfieldDesignSourceBabelPlugin,
 } from "./src/module/design-inspector/vite";
 import svgr from "vite-plugin-svgr";
+import netlify from "@netlify/vite-plugin-tanstack-start";
 import { defaultServerConditions, defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
 
@@ -107,6 +108,7 @@ export default defineConfig(({ command, mode }) => {
         },
       }),
       tailwindcss(),
+      netlify(),
     ],
   };
 });
